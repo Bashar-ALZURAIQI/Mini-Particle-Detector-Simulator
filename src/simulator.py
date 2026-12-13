@@ -1,0 +1,46 @@
+"""Run a complete experiment without depending on a user interface."""
+
+from dataclasses import dataclass
+
+import numpy as np
+from numpy.typing import NDArray
+
+from .algorithms import classify_loop, classify_vectorized
+from .config import ExperimentConfig
+from .generator import generate_signals
+from .validation import validate_inputs, verify_equivalence
+
+
+@dataclass(frozen=True)
+class SimulationResult:
+    config: ExperimentConfig
+    loop_mask: NDArray[np.bool_]
+    vectorized_mask: NDArray[np.bool_]
+    equivalent: bool
+    accepted: int
+
+    @property
+    def total(self) -> int:
+        return self.config.count
+
+    @property
+    def rejected(self) -> int:
+        return self.total - self.accepted
+
+    @property
+    def acceptance_percentage(self) -> float:
+        return 100 * self.accepted / self.total
+
+    @property
+    def rejection_percentage(self) -> float:
+        return 100 * self.rejected / self.total
+
+
+def run_simulation(config: ExperimentConfig = ExperimentConfig()) -> SimulationResult:
+    signals = generate_signals(config)
+    inputs = (signals.intensity, signals.noise, config.min_intensity, config.max_noise)
+    validate_inputs(*inputs)
+    loop = classify_loop(*inputs)
+    vectorized = classify_vectorized(*inputs)
+    equivalent = verify_equivalence(loop, vectorized, config.count)
+    return SimulationResult(config, loop, vectorized, equivalent, int(np.count_nonzero(loop)))
