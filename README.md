@@ -1,5 +1,7 @@
 # Mini Particle Detector Simulator
 
+[![Quality checks](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/workflows/ci.yml)
+
 Explore synthetic signal selection in an interactive Streamlit dashboard. Compare a Python loop and NumPy using verified Boolean decisions and measured classification times.
 
 This project does not model real particle physics and has no official CERN affiliation.
