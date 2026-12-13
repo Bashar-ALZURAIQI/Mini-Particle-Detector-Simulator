@@ -22,6 +22,14 @@ The CLI prints the comparisons. With `--save-evidence`, `src/evidence.py` writes
 
 `src/baseline.py` reads all three published files, checks the raw schedule and recomputes comparisons against the saved summary. A live run captures its own metadata and measurements without writing evidence. `src/visualization.py` builds standalone Matplotlib figures. The UI serializes rendering under a lock and clears figures after producing in-memory PNGs.
 
+## Export and verification
+
+`src/identity.py` assigns a UUID and UTC timestamp at completion. The historical benchmark has a record-derived UUID and an unknown completion time. `src/exporter.py` checks configuration, mask alignment, totals, measurement order and summary consistency. It streams original signals in batches and reuses the benchmark evidence writer.
+
+`src/reproducibility.py` renders standalone figures with Agg under the shared plotting lock. It builds a flat ZIP, checks its contents against the manifest and stages local saves on the destination filesystem before renaming. Its verification command only regenerates simulations when given `--replay`.
+
+`src/downloads.py` connects these functions to Experiment Results. Prepared temporary folders are scoped by session, experiment type, source and ID. Download callbacks read only the chosen file on demand. Local copies survive the session and are excluded from Git. The dashboard has no upload or archive extraction path.
+
 ## Responsibilities
 
 Keep computation in src/ independent of the interface so tests can exercise it without starting Streamlit. Use pandas for tabular analysis and Matplotlib for plots. Keep automated checks in tests/.

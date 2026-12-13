@@ -4,6 +4,8 @@
 
 ### Added
 
+- Phase 04 run identities, complete CSV and JSON results, report figures, ZIP integrity checks, local preservation, simulation replay and curated default evidence.
+
 - Phase 03 Streamlit dashboard with six sections, seven scientific charts, bounded signal previews, verified published evidence and independent live benchmarks.
 
 - Phase 02 paired benchmark CLI, per-call timings, statistical comparisons, environment metadata and measured evidence for four dataset sizes.

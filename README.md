@@ -19,6 +19,12 @@ Open [the local dashboard](http://127.0.0.1:8501). Start in **Signal Lab** and c
 
 ![Default signal analysis with verified decisions and threshold boundaries](docs/screenshots/signal-analysis.png)
 
+## Save and reproduce an experiment
+
+In **Experiment Results**, choose **Prepare downloads** for individual files or a verified ZIP. **Save Locally** keeps the files and ZIP in a separate directory under `results/experiments/`. Select the published or live benchmark explicitly. Exporting never reruns a benchmark.
+
+See the [export guide](docs/EXPORT_GUIDE.md), [verification commands](docs/REPRODUCIBILITY.md) and [complete 10,000-signal example](docs/evidence/simulation/). The example includes the [raw dataset](docs/evidence/simulation/raw_signals.csv), [classified decisions](docs/evidence/simulation/classified_signals.csv) and [selection chart](docs/evidence/simulation/intensity_vs_noise.png).
+
 ## Run a simulation
 
 From the project root in PowerShell, run the default experiment or supply custom settings.

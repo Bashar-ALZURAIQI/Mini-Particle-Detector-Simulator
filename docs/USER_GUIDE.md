@@ -31,4 +31,6 @@ Choose **Live benchmark — current session** to run locally. Remove unwanted co
 
 ## Session limits
 
-Navigation preserves completed results in the same connected tab. Refreshing the browser or restarting the server may reset the session. A successful run replaces the previous result of that type. Live results are held in memory. The dashboard does not write files or change the published benchmark. Full experiment export is scheduled for Phase 04.
+Navigation preserves completed results in the same connected tab. Refreshing the browser or restarting the server may reset the session. A successful run replaces the previous result of that type.
+
+Before leaving, open **Experiment Results**. Check the experiment ID and choose **Prepare downloads** for a ZIP or individual files. **Save Locally** preserves a separate folder under `results/experiments/` on the server. The benchmark selector switches between the published and live sources. Neither option changes the published evidence. See the [export guide](EXPORT_GUIDE.md) and [verification instructions](REPRODUCIBILITY.md).

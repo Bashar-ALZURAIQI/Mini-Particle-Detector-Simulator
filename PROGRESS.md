@@ -39,6 +39,10 @@ See the [protocol and evidence](docs/BENCHMARK_METHODOLOGY.md) for interpretatio
 
 The six-page Streamlit dashboard provides seven Matplotlib charts and keeps simulation, live timing and published data separate. All 109 tests passed, including the original 93. A million-signal run used a 100-row preview and 3,000-point scatter. The running app completed a live comparison with 12 timed observations and reproduced the custom 300-signal case with 130 accepted. All six sections loaded and two browser screenshots are in the [user guide](docs/USER_GUIDE.md).
 
+## PHASE 04 - Complete
+
+All 126 tests passed. The [default submission](docs/evidence/simulation/) matched regenerated values and both masks for all 10,000 IDs. The custom 300-reading replay accepted 130. The million-signal test verified both complete CSV row counts and the package checksums. Chrome downloaded the simulation and published benchmark archives and an individual guide. Local saves retained the simulation and a separate 12-observation live benchmark. The original 120 published observations remain unchanged.
+
 ## Next
 
-PHASE 04 awaits approval.
+PHASE 05 awaits approval.
