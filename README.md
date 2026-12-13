@@ -9,11 +9,19 @@ This project does not model real particle physics and has no official CERN affil
 - **Developer** Bashar Alzuriqi
 - **Supervisor** Aasim
 - **Program** Engineering Career Launch Program (ECLP)
-- **Target release** v1.0.0
+- **Target release** v1.0.0 prepared for review. Publication awaits approval. The developer still needs to record the demonstration.
 
-## Clean installation on another Windows machine
+## Review the project
 
-Install Git and Python 3.12 first. In PowerShell use a new checkout and a new environment only for that checkout. Skip environment creation in an existing configured workspace.
+[Technical report](delivery/Mini_Particle_Detector_Technical_Report.pdf) · [Presentation](delivery/Mini_Particle_Detector_Presentation.pptx) · [Submission guide](delivery/SUBMISSION_README.md) · [Release notes](docs/RELEASE_NOTES.md)
+
+The CLI and six Streamlit pages share one simulation core. A seeded generator supplies aligned arrays to two independent classifiers. Exact mask checks precede reporting. A separate benchmark measures classifier calls. Seven charts and verified export packages make runs available for analysis and replay. See the [expanded report](docs/TECHNICAL_REPORT.md).
+
+## Windows setup
+
+For an extracted submission, skip the clone and directory change and start in the folder containing app.py.
+
+Install Python 3.12 and, for cloning, Git. Use PowerShell from the project root after cloning or extracting. Skip environment creation in an existing configured workspace.
 
 ```powershell
 git clone https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator.git
@@ -26,7 +34,20 @@ py -3.12 -m venv .venv
 
 The [test report](docs/TEST_REPORT.md) describes the isolated installation and GitHub Actions runs. See the [quality audit](docs/QUALITY_ASSURANCE.md) and [acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md) for scope and limitations.
 
-## Launch the dashboard
+## Ubuntu setup
+
+From a fresh checkout or extracted source folder with Python 3.12 and venv support, run the following commands. Skip creation and installation for an already configured environment. CI checks dependency consistency and tests on both platforms. The desktop dashboard screenshots were captured on Windows.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+.venv/bin/python -m pytest -q
+.venv/bin/python -m src
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+## Launch the dashboard on Windows
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
@@ -68,23 +89,23 @@ Choose 1 to 1,000,000 signals, a non-negative integer seed and finite thresholds
 
 The default run uses 1,000, 10,000, 100,000 and 1,000,000 signals with three warm-ups and 15 timed calls per method per size. Use unique sizes, at least one repetition and zero or more warm-ups. Only `--save-evidence` replaces the local benchmark CSV files and environment JSON under results/.
 
-On the recorded machine the one-million-signal medians were 119.0248 ms for Python and 0.4962 ms for NumPy. See the [methodology and evidence](docs/BENCHMARK_METHODOLOGY.md) for all sizes, variability and hardware context.
+| Signals | Python median (ms) | NumPy median (ms) | Speedup |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 0.1240 | 0.0022 | 56.36× |
+| 10,000 | 2.0986 | 0.0163 | 128.75× |
+| 100,000 | 11.7424 | 0.0410 | 286.40× |
+| 1,000,000 | 119.0248 | 0.4962 | 239.87× |
 
-## Verify the existing Windows environment
+The [120 observations](docs/evidence/benchmark_raw.csv) cover classification only on one Windows 11 machine with an Intel Core i7-12650H. Timing depends on hardware, load and software. The million-signal simulation accepted 60,762 with zero disagreements. See the [methodology](docs/BENCHMARK_METHODOLOGY.md).
 
-Run these commands from the project root in PowerShell with the existing Python 3.12.5 virtual environment.
+## Limitations and licensing
 
-```powershell
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -c "import numpy, pandas, matplotlib, streamlit, pytest"
-```
-
-The pinned dependencies are in [requirements.txt](requirements.txt).
+Signals are independent synthetic integers without calibration. Scatter plots sample up to 3,000 readings. Unsigned checksums cannot authenticate authorship. No license has been selected. Licensing remains the repository owner's decision.
 
 ## Project guide
 
 - [Requirements](docs/PROJECT_REQUIREMENTS.md) define the selection rule and acceptance criteria.
-- [Architecture](docs/ARCHITECTURE.md) describes the planned data flow.
+- [Architecture](docs/ARCHITECTURE.md) describes the implemented data flow.
 - [Roadmap](docs/ROADMAP.md) lists deliverables by phase.
 - [Progress](PROGRESS.md) records verification and next steps.
 - [Changelog](CHANGELOG.md) tracks changes toward release.
