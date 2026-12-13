@@ -24,6 +24,19 @@ The default run generates 10,000 readings with seed 42. A signal passes if inten
 
 Choose 1 to 1,000,000 signals, a non-negative integer seed and finite thresholds in [0, 100]. To reproduce the same decisions, keep all four settings and the NumPy version fixed. Each run verifies both Boolean masks in order before reporting counts and percentages.
 
+## Benchmark classification
+
+```powershell
+.\.venv\Scripts\python.exe -m src --benchmark
+.\.venv\Scripts\python.exe -m src --benchmark --sizes 1000 10000 --repetitions 5
+.\.venv\Scripts\python.exe -m src --benchmark --sizes 10000 --warmups 2 --seed 7 --min-intensity 65 --max-noise 25
+.\.venv\Scripts\python.exe -m src --benchmark --save-evidence
+```
+
+The default run uses 1,000, 10,000, 100,000 and 1,000,000 signals with three warm-ups and 15 timed calls per method per size. Use unique sizes, at least one repetition and zero or more warm-ups. Only `--save-evidence` replaces the local benchmark CSV files and environment JSON under results/.
+
+On the recorded machine the one-million-signal medians were 119.0248 ms for Python and 0.4962 ms for NumPy. See the [methodology and evidence](docs/BENCHMARK_METHODOLOGY.md) for all sizes, variability and hardware context.
+
 ## Verify the existing Windows environment
 
 Run these commands from the project root in PowerShell with the existing Python 3.12.5 virtual environment.

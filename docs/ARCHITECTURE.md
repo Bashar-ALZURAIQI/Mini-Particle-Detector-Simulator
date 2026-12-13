@@ -8,9 +8,11 @@
 4. Both kernels in `src/algorithms.py` assume validated inputs. The loop fills a Boolean array one element at a time. NumPy combines comparisons in the first comparison's output buffer. Neither writes to the measurements.
 5. Validation checks both Boolean shapes against the requested count and compares every decision with `np.array_equal`. Disagreement raises an error identifying the first differing ID. Only verified masks reach the summary.
 
-## Planned extensions
+## Benchmark data flow
 
-Future benchmarks will isolate the kernels from validation, generation and reporting. The dashboard and exports will consume results independently of the CLI.
+The CLI selects either simulation or benchmarking. `src/environment.py` collects allowlisted metadata before timing. `src/benchmark.py` reuses the generator, validators and kernels directly. It returns verified measurement records in execution order. `src/statistics.py` groups paired records and calculates descriptive statistics and median comparisons.
+
+The CLI prints the comparisons. With `--save-evidence`, `src/evidence.py` writes two CSV files and one environment JSON file after measurement. Local outputs stay ignored. The reviewed baseline lives in docs/evidence/. Future interfaces can consume the records without parsing CLI text.
 
 ## Responsibilities
 

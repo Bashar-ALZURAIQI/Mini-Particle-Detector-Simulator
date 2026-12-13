@@ -22,6 +22,19 @@ Observed CLI results with NumPy 2.5.5, seed 42, intensity >= 70 and noise < 20 f
 | 100,000 | 5,926 | 94,074 | 5.9260% | 94.0740% | Yes |
 | 1,000,000 | 60,762 | 939,238 | 6.0762% | 93.9238% | Yes |
 
+## PHASE 02 - Complete
+
+All 93 tests passed, including the original 56. All 120 measured masks matched the verified reference. Independent recalculation from raw nanoseconds confirmed eight summary rows.
+
+| Signals | Python median (ms) | NumPy median (ms) | Speedup |
+| ---: | ---: | ---: | ---: |
+| 1,000 | 0.1240 | 0.0022 | 56.36x |
+| 10,000 | 2.0986 | 0.0163 | 128.75x |
+| 100,000 | 11.7424 | 0.0410 | 286.40x |
+| 1,000,000 | 119.0248 | 0.4962 | 239.87x |
+
+See the [protocol and evidence](docs/BENCHMARK_METHODOLOGY.md) for interpretation and limitations.
+
 ## Next
 
-PHASE 02 is ready for approval. No performance measurements have been collected.
+PHASE 03 awaits approval.
