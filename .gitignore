@@ -29,6 +29,8 @@ credentials.*
 /results/figures/*
 !/results/figures/.gitkeep
 *.csv
+!/docs/evidence/benchmark_raw.csv
+!/docs/evidence/benchmark_summary.csv
 *.parquet
 *.npy
 *.npz
