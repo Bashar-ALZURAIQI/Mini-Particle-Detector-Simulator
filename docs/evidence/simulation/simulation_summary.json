@@ -1,0 +1,11 @@
+{
+  "count": 10000,
+  "seed": 42,
+  "min_intensity": 70,
+  "max_noise": 20,
+  "accepted": 621,
+  "rejected": 9379,
+  "acceptance_percentage": 6.21,
+  "rejection_percentage": 93.79,
+  "equivalent": true
+}

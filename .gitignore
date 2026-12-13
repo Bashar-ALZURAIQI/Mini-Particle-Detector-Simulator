@@ -31,6 +31,8 @@ credentials.*
 *.csv
 !/docs/evidence/benchmark_raw.csv
 !/docs/evidence/benchmark_summary.csv
+!/docs/evidence/simulation/raw_signals.csv
+!/docs/evidence/simulation/classified_signals.csv
 *.parquet
 *.npy
 *.npz

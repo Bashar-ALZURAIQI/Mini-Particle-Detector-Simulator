@@ -1,0 +1,5 @@
+# Preserve exact SHA-256 input bytes on Windows and Unix checkouts.
+docs/evidence/simulation/*.csv text eol=lf
+docs/evidence/simulation/*.md text eol=lf
+docs/evidence/simulation/*.json text eol=lf
+docs/evidence/simulation/*.png binary

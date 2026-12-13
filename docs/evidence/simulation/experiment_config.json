@@ -1,0 +1,14 @@
+{
+  "experiment_id": "011f0ad1-9a19-41d6-886d-1cf301271a5a",
+  "experiment_type": "simulation",
+  "source": "live",
+  "completed_utc": "2026-12-13T20:09:00.373559+00:00",
+  "revision": "30d71a99f26bc75e4f37fb8f68d50fac02b7b90b",
+  "schema_version": "1.0",
+  "configuration": {
+    "count": 10000,
+    "seed": 42,
+    "min_intensity": 70,
+    "max_noise": 20
+  }
+}

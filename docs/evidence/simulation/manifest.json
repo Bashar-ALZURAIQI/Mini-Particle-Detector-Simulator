@@ -1,0 +1,50 @@
+{
+  "experiment_id": "011f0ad1-9a19-41d6-886d-1cf301271a5a",
+  "experiment_type": "simulation",
+  "source": "live",
+  "completed_utc": "2026-12-13T20:09:00.373559+00:00",
+  "revision": "30d71a99f26bc75e4f37fb8f68d50fac02b7b90b",
+  "schema_version": "1.0",
+  "files": {
+    "classification_distribution.png": {
+      "size": 41459,
+      "sha256": "dc79742638247c1b4e358356c51a6af4b018c449e534951437902e19c180a457"
+    },
+    "classified_signals.csv": {
+      "size": 315891,
+      "sha256": "77b03047661e45b2221bbced9c5fe53eb69d3f6e7e1706a2774fdd5c87d054ea"
+    },
+    "environment.json": {
+      "size": 640,
+      "sha256": "d851a571fb7034a0d487233d0987e8a673bb4a0c22598d7ad4fefc457fb27b46"
+    },
+    "experiment_config.json": {
+      "size": 364,
+      "sha256": "b74b7c2932c931798c565d0b3525ab60a4dba3a0f0756bd297bdaac135765188"
+    },
+    "intensity_distribution.png": {
+      "size": 49144,
+      "sha256": "7893277901518a22bca3d326047687e86bfd09c16d7ab0c6eb147bc06e3224b7"
+    },
+    "intensity_vs_noise.png": {
+      "size": 292843,
+      "sha256": "d6468f76426645a541702c17a12f3a0f80a501d87b8add3d669b5b1b20dfa970"
+    },
+    "noise_distribution.png": {
+      "size": 52414,
+      "sha256": "015ff483aa69586285f74d8ac31723232733a5e0f51360e6b334e1ff85d9ecfd"
+    },
+    "raw_signals.csv": {
+      "size": 107093,
+      "sha256": "fda92dc317a27412f252802989e4cd3836c063c79c442f16f3f58ba9eca04453"
+    },
+    "REPRODUCE.md": {
+      "size": 1200,
+      "sha256": "e4da830420222b2683c6a7fc73a576a68896958ba37b904b11662643a7292046"
+    },
+    "simulation_summary.json": {
+      "size": 204,
+      "sha256": "0deeeda747ef2e0e4e29ed73f455abe63efab24025d8b2b18fe86fa1d46cb2a2"
+    }
+  }
+}
