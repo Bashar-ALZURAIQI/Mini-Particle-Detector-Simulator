@@ -7,7 +7,7 @@ from numpy.typing import NDArray
 
 from .algorithms import classify_loop, classify_vectorized
 from .config import ExperimentConfig
-from .generator import generate_signals
+from .generator import Signals, generate_signals
 from .validation import validate_inputs, verify_equivalence
 
 
@@ -18,6 +18,7 @@ class SimulationResult:
     vectorized_mask: NDArray[np.bool_]
     equivalent: bool
     accepted: int
+    signals: Signals | None = None  # Preserve the original five-argument constructor.
 
     @property
     def total(self) -> int:
@@ -40,7 +41,10 @@ def run_simulation(config: ExperimentConfig = ExperimentConfig()) -> SimulationR
     signals = generate_signals(config)
     inputs = (signals.intensity, signals.noise, config.min_intensity, config.max_noise)
     validate_inputs(*inputs)
+    if (signals.ids.shape != (config.count,) or signals.intensity.size != config.count
+            or signals.ids[0] != 1 or not np.all(np.diff(signals.ids) == 1)):
+        raise ValueError("Signal IDs and measurements must align in order starting at 1")
     loop = classify_loop(*inputs)
     vectorized = classify_vectorized(*inputs)
     equivalent = verify_equivalence(loop, vectorized, config.count)
-    return SimulationResult(config, loop, vectorized, equivalent, int(np.count_nonzero(loop)))
+    return SimulationResult(config, loop, vectorized, equivalent, int(np.count_nonzero(loop)), signals)
