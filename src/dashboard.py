@@ -1,16 +1,15 @@
 """Shared Streamlit presentation for completed runs."""
 
 from io import BytesIO
-from threading import RLock
 
 import pandas as pd
 import streamlit as st
 
 from .baseline import load_baseline
+from .visualization import PLOT_LOCK
 
 PUBLISHED = "Published baseline — December 13, 2026"
 LIVE = "Live benchmark — current session"
-PLOT_LOCK = RLock()
 
 
 def baseline():

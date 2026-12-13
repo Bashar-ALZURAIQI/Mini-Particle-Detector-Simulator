@@ -1,5 +1,7 @@
 """Standalone Matplotlib figures. No pyplot figure registry or UI dependency."""
 
+from threading import RLock
+
 import numpy as np
 from matplotlib.figure import Figure
 from matplotlib.patches import Rectangle
@@ -10,6 +12,7 @@ from .simulator import SimulationResult
 ACCEPT, REJECT = "#007563", "#AC4930"
 PYTHON, NUMPY = "#5145A6", "#006A96"
 INK = "#172F47"
+PLOT_LOCK = RLock()
 
 
 def _axes(title, xlabel, ylabel):
