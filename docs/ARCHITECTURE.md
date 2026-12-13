@@ -1,13 +1,16 @@
-# Planned architecture
+# Simulation architecture
 
 ## Data flow
 
-1. The Streamlit interface collects the sample count, seed and thresholds.
-2. A generator produces aligned intensity and noise arrays from the seed.
-3. A Python loop and a vectorized NumPy implementation consume the same arrays and thresholds independently.
-4. An equivalence check compares mask shape, Boolean type and every decision. A mismatch stops performance reporting.
-5. The benchmark runner times classification separately from generation, comparison, plotting and export. It retains individual measurements for statistical summaries.
-6. Charts and exports use the same experiment settings, decisions and measurements.
+1. `src/__main__.py` parses CLI arguments into the frozen `ExperimentConfig` in `src/config.py`.
+2. `src/generator.py` creates a local NumPy `default_rng(seed)`. It draws all intensities first and all noise values second, independently and uniformly from integers 0 through 100 inclusive. Both arrays use uint8. Sequential int32 IDs start at 1. Changing count changes where the noise draws begin.
+3. `src/simulator.py` calls `src/validation.py` once before classification to check thresholds and aligned, nonempty, one-dimensional real arrays with finite values in range.
+4. Both kernels in `src/algorithms.py` assume validated inputs. The loop fills a Boolean array one element at a time. NumPy combines comparisons in the first comparison's output buffer. Neither writes to the measurements.
+5. Validation checks both Boolean shapes against the requested count and compares every decision with `np.array_equal`. Disagreement raises an error identifying the first differing ID. Only verified masks reach the summary.
+
+## Planned extensions
+
+Future benchmarks will isolate the kernels from validation, generation and reporting. The dashboard and exports will consume results independently of the CLI.
 
 ## Responsibilities
 

@@ -2,7 +2,7 @@
 
 ## Synthetic signals
 
-Generate 10,000 readings by default, with a planned maximum of 1,000,000. Use seed 42 by default. Each reading has intensity and noise in the range 0 to 100. Document the sampling distribution and endpoint behavior when implementing the generator.
+Generate 1 to 1,000,000 readings with defaults of 10,000 and seed 42. Sample intensity and noise independently from a discrete uniform distribution over integers 0 through 100 inclusive.
 
 ## Classification
 

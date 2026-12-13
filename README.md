@@ -9,9 +9,20 @@ This project does not model real particle physics and has no official CERN affil
 - **Program** Engineering Career Launch Program (ECLP)
 - **Target release** v1.0.0
 
-## Current state
+## Run a simulation
 
-Phase 00 provides the repository structure and project plan. The simulator and dashboard are not implemented yet.
+From the project root in PowerShell, run the default experiment or supply custom settings.
+
+```powershell
+.\.venv\Scripts\python.exe -m src
+.\.venv\Scripts\python.exe -m src --count 300 --seed 123 --min-intensity 34.5 --max-noise 60
+.\.venv\Scripts\python.exe -m src --help
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+The default run generates 10,000 readings with seed 42. A signal passes if intensity is at least 70 and noise is strictly below 20. Both fields are independent uniform integers from 0 through 100. With the pinned dependencies the default run accepted 621 and rejected 9,379. The custom example accepted 130 of 300.
+
+Choose 1 to 1,000,000 signals, a non-negative integer seed and finite thresholds in [0, 100]. To reproduce the same decisions, keep all four settings and the NumPy version fixed. Each run verifies both Boolean masks in order before reporting counts and percentages.
 
 ## Verify the existing Windows environment
 
