@@ -35,6 +35,10 @@ All 93 tests passed, including the original 56. All 120 measured masks matched t
 
 See the [protocol and evidence](docs/BENCHMARK_METHODOLOGY.md) for interpretation and limitations.
 
+## PHASE 03 - Complete
+
+The six-page Streamlit dashboard provides seven Matplotlib charts and keeps simulation, live timing and published data separate. All 109 tests passed, including the original 93. A million-signal run used a 100-row preview and 3,000-point scatter. The running app completed a live comparison with 12 timed observations and reproduced the custom 300-signal case with 130 accepted. All six sections loaded and two browser screenshots are in the [user guide](docs/USER_GUIDE.md).
+
 ## Next
 
-PHASE 03 awaits approval.
+PHASE 04 awaits approval.

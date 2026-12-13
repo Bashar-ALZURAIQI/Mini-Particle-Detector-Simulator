@@ -14,6 +14,14 @@ The CLI selects either simulation or benchmarking. `src/environment.py` collects
 
 The CLI prints the comparisons. With `--save-evidence`, `src/evidence.py` writes two CSV files and one environment JSON file after measurement. Local outputs stay ignored. The reviewed baseline lives in docs/evidence/. Future interfaces can consume the records without parsing CLI text.
 
+## Dashboard
+
+`app.py` registers six native Streamlit pages in `app_pages/`. Shared presentation in `src/dashboard.py` renders metric cards, tables and settings. Successful submissions replace separate simulation and live benchmark entries in session state. Changing draft controls does not run the kernels. The CLI and dashboard share the same computational functions.
+
+`run_simulation` checks ordered IDs and lengths and returns the original Signals alongside both masks. The optional final field preserves older positional construction. `src/analysis.py` computes full statistics and limits previews to 100 readings. Only the scatter uses seeded sampling, capped at 3,000 points. The preview filter reruns independently.
+
+`src/baseline.py` reads all three published files, checks the raw schedule and recomputes comparisons against the saved summary. A live run captures its own metadata and measurements without writing evidence. `src/visualization.py` builds standalone Matplotlib figures. The UI serializes rendering under a lock and clears figures after producing in-memory PNGs.
+
 ## Responsibilities
 
 Keep computation in src/ independent of the interface so tests can exercise it without starting Streamlit. Use pandas for tabular analysis and Matplotlib for plots. Keep automated checks in tests/.

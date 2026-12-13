@@ -1,6 +1,6 @@
 # Mini Particle Detector Simulator
 
-An educational project for comparing how a Python loop and NumPy select signals from synthetic detector readings. The planned dashboard will show which readings pass a configurable rule and how long each implementation takes.
+Explore synthetic signal selection in an interactive Streamlit dashboard. Compare a Python loop and NumPy using verified Boolean decisions and measured classification times.
 
 This project does not model real particle physics and has no official CERN affiliation.
 
@@ -8,6 +8,16 @@ This project does not model real particle physics and has no official CERN affil
 - **Supervisor** Aasim
 - **Program** Engineering Career Launch Program (ECLP)
 - **Target release** v1.0.0
+
+## Launch the dashboard
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Open [the local dashboard](http://127.0.0.1:8501). Start in **Signal Lab** and choose **Run Simulation**. The performance page opens the published evidence without running a live benchmark. See the [user guide](docs/USER_GUIDE.md) and [chart guide](docs/VISUALIZATION_GUIDE.md).
+
+![Default signal analysis with verified decisions and threshold boundaries](docs/screenshots/signal-analysis.png)
 
 ## Run a simulation
 
