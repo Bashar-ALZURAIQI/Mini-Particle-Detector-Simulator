@@ -2,6 +2,7 @@
 
 import csv
 import hashlib
+import io
 import json
 import shutil
 import tempfile
@@ -15,7 +16,7 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from . import visualization as charts
 from .analysis import SCATTER_LIMIT
 from .config import ExperimentConfig
-from .exporter import Experiment, write_data, write_json
+from .exporter import CLASSIFIED, RAW, Experiment, write_data, write_json
 from .identity import SCHEMA
 from .simulator import SimulationResult, run_simulation
 
@@ -104,17 +105,36 @@ def _file_info(path: Path) -> dict:
         return {"size": path.stat().st_size, "sha256": _digest(stream)}
 
 
+MAX_PACKAGE = 128 * 1024**2
+MAX_JSON = 64 * 1024
+
+
+def _object(archive, name):
+    value = json.loads(archive.read(name))
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected a JSON object in {name}")
+    return value
+
+
 def _replay(archive, config):
     """Explicit replay only. No simulation runs during ordinary export or verification."""
-    import io
-
-    result = run_simulation(ExperimentConfig(**config))
+    settings = ExperimentConfig(**config)
+    environment = _object(archive, "environment.json")
+    if set(config) != set(asdict(settings)) or environment.get("configuration") != config:
+        raise ValueError("Replay configuration mismatch")
+    result = run_simulation(settings)
+    summary = _object(archive, "simulation_summary.json")
+    expected = dict(config, accepted=result.accepted, rejected=result.rejected,
+                    acceptance_percentage=result.acceptance_percentage,
+                    rejection_percentage=result.rejection_percentage, equivalent=True)
+    if summary != expected or summary.get("equivalent") is not True:
+        raise ValueError("Replay summary mismatch")
     signals = result.signals
     with archive.open("raw_signals.csv") as a, archive.open("classified_signals.csv") as b:
-        raw = csv.reader(io.TextIOWrapper(a, encoding="utf-8"))
-        classified = csv.reader(io.TextIOWrapper(b, encoding="utf-8"))
-        next(raw)
-        next(classified)
+        raw = csv.reader(io.TextIOWrapper(a, encoding="utf-8"), strict=True)
+        classified = csv.reader(io.TextIOWrapper(b, encoding="utf-8"), strict=True)
+        if next(raw, None) != list(RAW) or next(classified, None) != list(CLASSIFIED):
+            raise ValueError("Replay CSV header mismatch")
         for i, x, y in zip(range(result.total), raw, classified, strict=True):
             values = [str(signals.ids[i]), str(signals.intensity[i]), str(signals.noise[i])]
             decision = "Accepted" if result.loop_mask[i] else "Rejected"
@@ -124,22 +144,41 @@ def _replay(archive, config):
 
 def verify_archive(path: Path, replay: bool = False) -> dict:
     """Read every member in full (including ZIP CRC checks). Never extract files."""
+    if path.stat().st_size > MAX_PACKAGE:
+        raise ValueError("Archive exceeds the supported size")
+    try:
+        return _verify(path, replay)
+    except (KeyError, TypeError, AttributeError, RecursionError, csv.Error, OverflowError) as exc:
+        raise ValueError("Malformed experiment package") from exc
+
+
+def _verify(path: Path, replay: bool) -> dict:
     with zipfile.ZipFile(path) as archive:
-        manifest = json.loads(archive.read("manifest.json"))
+        entries = archive.infolist()
+        if (len(entries) > 11 or sum(e.file_size for e in entries) > MAX_PACKAGE
+                or any(e.filename.endswith(".json") and e.file_size > MAX_JSON for e in entries)):
+            raise ValueError("Package exceeds verification limits")
+        manifest = _object(archive, "manifest.json")
+        UUID(manifest["experiment_id"])
+        if not isinstance(manifest["files"], dict):
+            raise ValueError("Invalid file inventory")
         kind = manifest["experiment_type"]
         names = COMMON | {"simulation": SIMULATION, "benchmark": BENCHMARK}[kind]
         members = archive.namelist()
         if (manifest["schema_version"] != SCHEMA or set(manifest["files"]) != names
                 or set(members) != names | {"manifest.json"} or len(members) != len(names) + 1):
             raise ValueError("Unexpected package contents or schema")
-        config = json.loads(archive.read("experiment_config.json"))
+        config = _object(archive, "experiment_config.json")
+        if not isinstance(config.get("configuration"), dict):
+            raise ValueError("Missing experiment configuration")
         if {k: v for k, v in config.items() if k != "configuration"} != {
             k: v for k, v in manifest.items() if k != "files"
         }:
             raise ValueError("Experiment identity mismatch")
         for name, expected in manifest["files"].items():
             with archive.open(name) as stream:
-                if (archive.getinfo(name).file_size != expected["size"]
+                if (type(expected["size"]) is not int
+                        or archive.getinfo(name).file_size != expected["size"]
                         or _digest(stream) != expected["sha256"]):
                     raise ValueError(f"Integrity check failed for {name}")
         if replay:
