@@ -1,0 +1,38 @@
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "10px"
+buttonRadius = "8px"
+headingFontSizes = ["32px", "23px", "19px", "16px", "14px", "12px"]
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+[theme.light]
+primaryColor = "#006B61"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F5F8"
+textColor = "#152F45"
+borderColor = "#CDDCE5"
+linkColor = "#005D83"
+dataframeHeaderBackgroundColor = "#EEF4F8"
+
+[theme.light.sidebar]
+backgroundColor = "#EFF5F7"
+secondaryBackgroundColor = "#FFFFFF"
+
+[theme.dark]
+primaryColor = "#41CCB4"
+backgroundColor = "#101D2C"
+secondaryBackgroundColor = "#182D40"
+textColor = "#F2F7FB"
+borderColor = "#486073"
+linkColor = "#84D6FA"
+
+[theme.sidebar]
+paddingTop = "1rem"
