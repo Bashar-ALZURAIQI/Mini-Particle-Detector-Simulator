@@ -2,12 +2,13 @@
 
 import csv
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from math import isclose
 from pathlib import Path
 
 from .benchmark import BenchmarkConfig, Measurement
 from .statistics import Comparison, summarize
+from .identity import Identity, completed, published
 
 EVIDENCE = Path(__file__).resolve().parents[1] / "docs" / "evidence"
 
@@ -18,6 +19,7 @@ class BenchmarkRun:
     records: list[Measurement]
     comparisons: list[Comparison]
     environment: dict
+    identity: Identity = field(default_factory=lambda: completed("benchmark"))
 
 
 def load_baseline(directory: Path = EVIDENCE) -> BenchmarkRun:
@@ -54,7 +56,7 @@ def load_baseline(directory: Path = EVIDENCE) -> BenchmarkRun:
             if (row["algorithm"] != name or row["equivalent"] != "True" or
                     any(not isclose(float(row[k]), v) for k, v in metrics.items())):
                 raise ValueError("Inconsistent summary")
-        return BenchmarkRun(config, records, comparisons, environment)
+        return BenchmarkRun(config, records, comparisons, environment, published(records))
     except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError,
             OverflowError, csv.Error) as exc:
         raise ValueError("Published evidence is missing or inconsistent. Check docs/evidence.") from exc

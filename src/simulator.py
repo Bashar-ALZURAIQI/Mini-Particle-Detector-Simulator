@@ -1,6 +1,6 @@
 """Run a complete experiment without depending on a user interface."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 from numpy.typing import NDArray
@@ -8,6 +8,8 @@ from numpy.typing import NDArray
 from .algorithms import classify_loop, classify_vectorized
 from .config import ExperimentConfig
 from .generator import Signals, generate_signals
+from .environment import capture_environment
+from .identity import Identity, completed
 from .validation import validate_inputs, verify_equivalence
 
 
@@ -19,6 +21,8 @@ class SimulationResult:
     equivalent: bool
     accepted: int
     signals: Signals | None = None  # Preserve the original five-argument constructor.
+    identity: Identity = field(default_factory=lambda: completed("simulation"))
+    environment: dict = field(default_factory=dict)
 
     @property
     def total(self) -> int:
@@ -47,4 +51,5 @@ def run_simulation(config: ExperimentConfig = ExperimentConfig()) -> SimulationR
     loop = classify_loop(*inputs)
     vectorized = classify_vectorized(*inputs)
     equivalent = verify_equivalence(loop, vectorized, config.count)
-    return SimulationResult(config, loop, vectorized, equivalent, int(np.count_nonzero(loop)), signals)
+    return SimulationResult(config, loop, vectorized, equivalent, int(np.count_nonzero(loop)),
+                            signals, environment=capture_environment(config))

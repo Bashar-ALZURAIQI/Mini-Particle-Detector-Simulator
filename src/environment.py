@@ -12,6 +12,7 @@ from importlib.metadata import PackageNotFoundError, version
 import numpy as np
 
 from .benchmark import BenchmarkConfig
+from .config import ExperimentConfig
 
 
 def _cpu() -> str:
@@ -37,7 +38,7 @@ def _ram_gib() -> float | str:
     return "unavailable"
 
 
-def capture_environment(config: BenchmarkConfig) -> dict:
+def capture_environment(config: BenchmarkConfig | ExperimentConfig) -> dict:
     timestamp = datetime.now(timezone.utc).isoformat()
     timer = time.get_clock_info("perf_counter")
     packages = {"numpy": np.__version__}
