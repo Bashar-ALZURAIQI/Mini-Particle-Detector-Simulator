@@ -55,11 +55,11 @@ if run:
     with right:
         chart(plots.speedup, "Ratios above one indicate lower NumPy median time.", run.comparisons)
     st.subheader("Variation across repetitions")
-    a, b = st.columns([1, 1.3], vertical_alignment="center")
+    timing_table(run)
+    a, b = st.columns([1.3, 1], vertical_alignment="center")
     with a:
         chart(plots.variability, "All measured times grouped by method and signal count.",
               run.comparisons, run.records)
     with b:
-        timing_table(run)
         st.caption("Boxes span the middle 50%. Whiskers reach observations within 1.5 IQR. "
                    "Points beyond them remain in the statistics.")
