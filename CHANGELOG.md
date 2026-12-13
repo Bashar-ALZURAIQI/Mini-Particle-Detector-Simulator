@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Quality assurance
+
+- Phase 05 adds Windows and Ubuntu CI, independent evidence checks, browser layout captures, and regression tests for archive verification and dashboard failures.
+- Replay now checks both headers, configuration copies and summary values. The verifier bounds local package sizes. Incomplete downloads are retired on rerun. Benchmark statistics use the full available width.
+
 ### Added
 
 - Phase 04 run identities, complete CSV and JSON results, report figures, ZIP integrity checks, local preservation, simulation replay and curated default evidence.

@@ -32,6 +32,8 @@ The CLI prints the comparisons. With `--save-evidence`, `src/evidence.py` writes
 
 ## Responsibilities
 
+Session download entries retain a file-size inventory. The Results page checks availability on reruns and discards incomplete prepared sets. The archive verifier checks bounded member inventories before digest processing. Explicit simulation replay compares configuration, environment settings, summary, ordered headers and full rows against regenerated data. See the [audit](QUALITY_ASSURANCE.md).
+
 Keep computation in src/ independent of the interface so tests can exercise it without starting Streamlit. Use pandas for tabular analysis and Matplotlib for plots. Keep automated checks in tests/.
 
 Use data/ for local datasets, results/ for experiment outputs and results/figures/ for generated plots. These outputs are ignored. Curated documentation images belong in docs/screenshots/. The .github/workflows/ directory is reserved for later automation.

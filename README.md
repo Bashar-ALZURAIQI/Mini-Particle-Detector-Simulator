@@ -11,6 +11,21 @@ This project does not model real particle physics and has no official CERN affil
 - **Program** Engineering Career Launch Program (ECLP)
 - **Target release** v1.0.0
 
+## Clean installation on another Windows machine
+
+Install Git and Python 3.12 first. In PowerShell use a new checkout and a new environment only for that checkout. Skip environment creation in an existing configured workspace.
+
+```powershell
+git clone https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator.git
+Set-Location Mini-Particle-Detector-Simulator
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The [test report](docs/TEST_REPORT.md) describes the isolated installation and GitHub Actions runs. See the [quality audit](docs/QUALITY_ASSURANCE.md) and [acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md) for scope and limitations.
+
 ## Launch the dashboard
 
 ```powershell

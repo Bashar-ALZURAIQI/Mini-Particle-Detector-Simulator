@@ -31,6 +31,8 @@ Choose **Live benchmark — current session** to run locally. Remove unwanted co
 
 ## Session limits
 
+Use the sidebar collapse button for wider charts and the chart fullscreen control to inspect small labels. The benchmark statistics table spans the main column. On narrow screens scroll inside wide tables to see the remaining columns. If temporary files expire, return to Experiment Results and prepare downloads again.
+
 Navigation preserves completed results in the same connected tab. Refreshing the browser or restarting the server may reset the session. A successful run replaces the previous result of that type.
 
 Before leaving, open **Experiment Results**. Check the experiment ID and choose **Prepare downloads** for a ZIP or individual files. **Save Locally** preserves a separate folder under `results/experiments/` on the server. The benchmark selector switches between the published and live sources. Neither option changes the published evidence. See the [export guide](EXPORT_GUIDE.md) and [verification instructions](REPRODUCIBILITY.md).

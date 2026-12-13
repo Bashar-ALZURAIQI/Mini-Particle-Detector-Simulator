@@ -43,6 +43,10 @@ The six-page Streamlit dashboard provides seven Matplotlib charts and keeps simu
 
 All 126 tests passed. The [default submission](docs/evidence/simulation/) matched regenerated values and both masks for all 10,000 IDs. The custom 300-reading replay accepted 130. The million-signal test verified both complete CSV row counts and the package checksums. Chrome downloaded the simulation and published benchmark archives and an individual guide. Local saves retained the simulation and a separate 12-observation live benchmark. The original 120 published observations remain unchanged.
 
+## PHASE 05 - Complete
+
+The 126-test baseline and 144-test expanded suite passed. The audit reproduced the historical summary rows and the default dataset, exercised a million-row export and replay, and verified the clean Windows installation. See the [test report](docs/TEST_REPORT.md) and [acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md).
+
 ## Next
 
-PHASE 05 awaits approval.
+PHASE 06 awaits approval. The final report, presentation and release remain pending.

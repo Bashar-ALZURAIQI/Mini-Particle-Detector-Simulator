@@ -22,6 +22,8 @@ The command uses the original integer defaults for intensity (70 inclusive) and 
 
 ## Verify a downloaded or saved package
 
+For trusted local packages, allow up to 128 MiB on disk and in declared uncompressed contents, 11 members and 64 KiB per JSON member. Replay verifies the two CSV headers, every row, configuration copies and the complete simulation summary. Ordinary integrity verification does not regenerate results. See [verification boundaries](QUALITY_ASSURANCE.md#integrity-boundaries).
+
 Replace the example filenames with local paths. Use the Phase 04 code or later.
 
 ```powershell
