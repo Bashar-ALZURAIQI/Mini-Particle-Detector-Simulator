@@ -67,7 +67,8 @@ def scatter(result: SimulationResult) -> Figure:
         ax.scatter(data.intensity[subset], data.noise[subset], marker=marker,
                    s=16, alpha=.75, linewidths=.9, color=color, label=label)
     ax.set(xlim=(-2, 102), ylim=(-2, 102))
-    ax.legend(loc="lower right", bbox_to_anchor=(1, 1.02), ncols=2, frameon=False)
+    ax.legend(loc="lower right", bbox_to_anchor=(1, 1.02), ncols=2, frameon=False,
+              fontsize=9, handlelength=1, handletextpad=.4, columnspacing=1)
     return fig
 
 

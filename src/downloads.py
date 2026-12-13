@@ -16,10 +16,19 @@ def _prepare(run):
     work = tempfile.TemporaryDirectory(prefix=".downloads-", dir=ROOT.parent)
     try:
         path = prepare(run, Path(work.name))
-        return run.identity.experiment_id, work, path
+        sizes = {p.name: p.stat().st_size for p in path.parent.iterdir()}
+        return run.identity.experiment_id, work, path, sizes
     except Exception:
         work.cleanup()
         raise
+
+
+def _available(item):
+    _, _, archive, sizes = item
+    try:
+        return all((archive.parent / name).stat().st_size == size for name, size in sizes.items())
+    except OSError:
+        return False
 
 
 def export_controls(run: Experiment):
@@ -28,7 +37,13 @@ def export_controls(run: Experiment):
     uid = identity.experiment_id
     slot = f"prepared_{kind}_{identity.source}"
     item = st.session_state.get(slot)
-    if item and item[0] != uid:
+    if item and (item[0] != uid or not _available(item)):
+        if item[0] == uid:
+            st.warning("Temporary files are unavailable. Prepare downloads again.")
+        try:
+            item[1].cleanup()
+        except OSError:
+            st.warning("Could not remove temporary files. Check folder permissions.")
         del st.session_state[slot]
         item = None
     with st.container(border=True):
@@ -65,16 +80,12 @@ def export_controls(run: Experiment):
         if not item:
             return
         archive = item[2]
-        if not archive.is_file():
-            del st.session_state[slot]
-            st.warning("Temporary files are unavailable. Prepare downloads again.")
-            return
         st.download_button(
-            f"Download complete ZIP ({archive.stat().st_size / 1024**2:.2f} MiB)",
+            f"Download complete ZIP ({item[3][archive.name] / 1024**2:.2f} MiB)",
             archive.read_bytes, file_name=f"{kind}-{uid}.zip", mime="application/zip",
             on_click="ignore", key=f"zip_{uid}", icon=":material/download:",
         )
-        names = sorted(p.name for p in archive.parent.iterdir() if p != archive)
+        names = sorted(set(item[3]) - {archive.name})
         name = st.selectbox("Individual file", names, key=f"file_{uid}")
         st.download_button("Download selected file", (archive.parent / name).read_bytes,
                            file_name=name, mime=mimetypes.guess_type(name)[0] or "application/octet-stream",

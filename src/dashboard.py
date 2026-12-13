@@ -24,6 +24,8 @@ def chart(builder, alt, *args):
     with PLOT_LOCK:
         fig = builder(*args)
         try:
+            # Keep labels legible in laptop-width cards without changing report exports.
+            fig.set_size_inches(5.6, 3.9)
             buffer = BytesIO()
             fig.savefig(buffer, format="png", dpi=130, facecolor="white")
             st.image(buffer, width="stretch", alt=alt)
