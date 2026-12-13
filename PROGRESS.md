@@ -47,6 +47,10 @@ All 126 tests passed. The [default submission](docs/evidence/simulation/) matche
 
 The 126-test baseline and 144-test expanded suite passed. The audit reproduced the historical summary rows and the default dataset, exercised a million-row export and replay, and verified the clean Windows installation. See the [test report](docs/TEST_REPORT.md) and [acceptance checklist](docs/ACCEPTANCE_CHECKLIST.md).
 
-## Next
+## PHASE 06 - Delivery materials prepared
 
-PHASE 06 awaits approval. The final report, presentation and release remain pending.
+Engineering work is complete. The existing Windows environment passed pip check and 144 tests in 36.79 seconds. Streamlit AppTest opened all six sections. Verification reproduced 621 accepted signals at 10,000 and 60,762 at one million with zero disagreements. All ten simulation payload hashes matched. The original 120 timing observations remain unchanged.
+
+Word and PowerPoint opened the editable files. The rendered PDFs were inspected across two A4 pages and eight widescreen slides. The [submission guide](delivery/SUBMISSION_README.md) separates deliverables from supplementary study materials. The demonstration has 339 spoken words.
+
+Release preparation is complete. The developer still needs to record the demonstration and review the materials. The v1.0.0 tag and GitHub Release await explicit approval. Licensing remains an owner decision.

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Delivery preparation for v1.0.0
+
+- Added an editable two-page report, eight-slide presentation, PDF copies, demonstration script and submission instructions.
+- Documented the measured results, module walkthrough, defense questions, installation and [proposed release notes](docs/RELEASE_NOTES.md).
+- Preserved the engineering baseline and historical evidence. Video recording and release approval remain pending.
+
 ### Quality assurance
 
 - Phase 05 adds Windows and Ubuntu CI, independent evidence checks, browser layout captures, and regression tests for archive verification and dashboard failures.

@@ -1,4 +1,4 @@
-# Phase 05 acceptance checklist
+# Delivery acceptance checklist
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
@@ -12,6 +12,10 @@
 | Three original tests including invalid input and expanded target of twelve | Pass | Complete suite includes configuration, malformed arrays, timing controls, UI and export failures |
 | GitHub repository, CI and installation | Pass | [Workflow](../.github/workflows/ci.yml), [test report](TEST_REPORT.md) |
 | Educational scope, assumptions and limitations | Pass | [Methodology](BENCHMARK_METHODOLOGY.md), [audit](QUALITY_ASSURANCE.md) |
-| Two-page English technical report, three-minute presentation and release | Pending Phase 06 | No final report, presentation or release tag issued in Phase 05 |
+| Two-page English technical report | Pass | [A4 PDF](../delivery/Mini_Particle_Detector_Technical_Report.pdf) and editable Word document checked |
+| Presentation and demonstration script | Pass | [Eight slides](../delivery/Mini_Particle_Detector_Presentation.pptx), PDF copy and [339 spoken words](DEMONSTRATION_SCRIPT.md) |
+| Personal demonstration | Pending developer | Record and review the three-minute demonstration |
+| Release preparation | Pass | [Delivery guide](../delivery/SUBMISSION_README.md) and [release notes](RELEASE_NOTES.md) |
+| v1.0.0 tag and publication | Pending approval | Owner review required before publication |
 
 The engineering checks establish consistency for a synthetic educational model. They do not validate physical detector behavior.
