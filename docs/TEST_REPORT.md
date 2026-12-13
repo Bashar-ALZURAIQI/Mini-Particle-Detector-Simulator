@@ -41,4 +41,6 @@ Chrome verified the default run, sidebar collapse and expansion, individual REPR
 
 The [final application-code run at 1e31d83](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/runs/49159322847) completed successfully on both windows-latest and ubuntu-latest.
 
+The [documentation run](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/runs/49159584952) also passed both jobs. Its Node 20 deprecation annotations prompted an update of checkout and setup-python to their Node 24 versions. The Python version and requirements stayed unchanged.
+
 The [workflow](../.github/workflows/ci.yml) runs on main pushes and pull requests with read-only repository access, Python 3.12, Agg, pip check and pytest. The first [remote run](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/runs/49158662164) and the [dashboard correction run](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/runs/49159053220) passed. See the [Actions history](https://github.com/Bashar-ALZURAIQI/Mini-Particle-Detector-Simulator/actions/workflows/ci.yml) for later revisions.
